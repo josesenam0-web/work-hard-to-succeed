@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Traduction Lycée</title>
+<style>body{font-family:Arial;margin:0;background:#f3e5f5}header{background:#9c27b0;color:#fff;padding:15px;text-align:center}
+.card{background:#fff;margin:12px;padding:15px;border-radius:12px}
+.btn{background:#9c27b0;color:#fff;border:none;padding:10px;border-radius:10px;margin:4px}
+select,input{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:1px solid #ddd}
+a{color:#fff}.phrase{background:#f8f9ff;padding:10px;border-radius:10px;margin:5px 0}</style>
+</head><body>
+<header><h1>🔄 TRADUCTION LYCÉE - SEULE</h1><p><a href="index.html">← Retour Accueil</a></p></header>
+
+<div class="card">
+<h2>Traduis un mot ou une phrase :</h2>
+<select id="sensTrad">
+<option value="fr-en">🇫🇷 Français → 🇬🇧 Anglais</option>
+<option value="en-fr">🇬🇧 Anglais → 🇫🇷 Français</option>
+</select>
+<input id="motTrad" placeholder="Ex: Thèse / Néanmoins / Liberté / To argue" onkeydown="if(event.key==='Enter') traduire()">
+<button class="btn" onclick="traduire()">🔄 Traduire</button>
+<button class="btn" onclick="speakTrad()">🔊 Écouter</button>
+<button class="btn" onclick="telechargerTrad()">📥 Télécharger les traductions</button>
+<div id="resTrad" style="margin-top:10px"></div>
+</div>
+
+<div class="card">
+<h2>⚡ Phrases de Dissertation à traduire</h2>
+<div id="phrasesRapides"></div>
+</div>
+
+<script>
+const DICT={these:'Thesis',antithese:'Antithesis',synthese:'Synthesis',argument:'Argument',convaincre:'To convince',persuader:'To persuade',neanmoins:'Nevertheless',enoutre:'Moreover',parconsequent:'Consequently',liberte:'Freedom',egalite:'Equality',justice:'Justice',verite:'Truth',conscience:'Conscience',bonheur:'Happiness',devoir:'Duty',desir:'Desire',democratie:'Democracy',citoyen:'Citizen',culture:'Culture',tradition:'Tradition',environnement:'Environment',pollution:'Pollution',metaphore:'Metaphor',ironie:'Irony',narrateur:'Narrator',intrigue:'Plot',these2:'Thesis'};
+const PHRASES=[['La liberté est-elle sans limites ?','Is freedom without limits ?'],['D\'abord, la liberté est nécessaire','Firstly, freedom is necessary'],['En outre, elle a des limites','Moreover, it has limits'],['En conclusion, je pense que','In conclusion, I think that'],['Par conséquent, nous devons','Consequently, we must'],['Je suis convaincu que','I am convinced that'],['Cependant, on peut dire que','However, we can say that'],['Il faut que nous réfléchissions','We must think']];
+function traduire(){let raw=document.getElementById('motTrad').value.trim();let mot=raw.toLowerCase().replace(/[^a-z ]/g,'');let sens=document.getElementById('sensTrad').value;let res='';
+if(sens==='fr-en'){let p=PHRASES.find(x=>x[0].toLowerCase()===raw.toLowerCase());if(p)res='<b>'+p[0]+'</b> = <b>'+p[1]+'</b>';else if(DICT[mot])res='<b>'+raw+'</b> = <b>'+DICT[mot]+'</b>';else res='❌ Essaie : thèse, néanmoins, liberté, convaincre...';}
+else{let p=PHRASES.find(x=>x[1].toLowerCase()===raw.toLowerCase());if(p)res='<b>'+p[1]+'</b> = <b>'+p[0]+'</b>';else res='❌ Essaie : thesis, freedom, nevertheless...';}
+document.getElementById('resTrad').innerHTML=res}
+function speakTrad(){let t=document.getElementById('motTrad').value;if(t){let u=new SpeechSynthesisUtterance(t);u.lang=document.getElementById('sensTrad').value==='fr-en'?'en-US':'fr-FR';speechSynthesis.speak(u)}}
+function loadPhrases(){document.getElementById('phrasesRapides').innerHTML=PHRASES.map(p=>'<div class="phrase"><b>'+p[0]+'</b> = '+p[1]+'</div>').join('')}
+function telechargerTrad(){let t='TRADUCTIONS LYCEE\n\nMOTS:\n'+Object.keys(DICT).map(k=>k+' = '+DICT[k]).join('\n')+'\n\nPHRASES:\n'+PHRASES.map(p=>p[0]+' = '+p[1]).join('\n');let b=new Blob([t],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Traductions-Lycee.txt';a.click();}
+loadPhrases();
+</script></body></html>
