@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Vocabulaire Lycée</title>
+<style>body{font-family:Arial;margin:0;background:#e3f2fd}header{background:#2196f3;color:#fff;padding:15px;text-align:center}
+.card{background:#fff;margin:12px;padding:15px;border-radius:12px}
+.btn{background:#2196f3;color:#fff;border:none;padding:10px;border-radius:10px}
+select,input{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:1px solid #ddd}
+a{color:#2196f3}</style>
+</head><body>
+<header><h1>📖 VOCABULAIRE LYCÉE - SEUL</h1><p><a href="index.html" style="color:#fff">← Retour Accueil</a></p></header>
+<div class="card">
+<select id="vocabCat" onchange="loadVocab()">
+<option value="dissert">📝 Dissertation</option>
+<option value="litteraire">📚 Littéraire</option>
+<option value="philo">🤔 Philosophie</option>
+<option value="science">🔬 Science</option>
+<option value="societe">🌍 Société</option>
+</select>
+<h1 id="flashCard" style="text-align:center">Clique Mot suivant</h1>
+<p id="flashTrad" style="text-align:center">???</p>
+<button class="btn" onclick="nextVocab()">🔀 Mot suivant</button>
+<button class="btn" onclick="revealVocab()">👁️ Traduction</button>
+<button class="btn" onclick="telechargerVocab()">📥 Télécharger ce vocabulaire</button>
+<div id="vocabList"></div>
+</div>
+<script>
+const VOCAB={
+dissert:[['Thèse','Thesis'],['Antithèse','Antithesis'],['Argument','Argument'],['Convaincre','To convince'],['Néanmoins','Nevertheless'],['En outre','Moreover']],
+litteraire:[['Métaphore','Metaphor'],['Narrateur','Narrator'],['Intrigue','Plot']],
+philo:[['Liberté','Freedom'],['Vérité','Truth'],['Justice','Justice']],
+science:[['Environnement','Environment'],['Pollution','Pollution']],
+societe:[['Démocratie','Democracy'],['Citoyen','Citizen']]
+};
+let idx=0,cur=null;
+function loadVocab(){idx=0;let c=document.getElementById('vocabCat').value;document.getElementById('vocabList').innerHTML=VOCAB[c].map(x=>'<p><b>'+x[0]+'</b> = '+x[1]+'</p>').join('');nextVocab()}
+function nextVocab(){let c=document.getElementById('vocabCat').value;cur=VOCAB[c][idx%VOCAB[c].length];idx++;document.getElementById('flashCard').innerText=cur[0];document.getElementById('flashTrad').innerText='???'}
+function revealVocab(){if(cur)document.getElementById('flashTrad').innerText=cur[0]+' = '+cur[1]}
+function telechargerVocab(){let t='VOCABULAIRE LYCEE\n\n'+Object.keys(VOCAB).map(k=>k+':\n'+VOCAB[k].map(x=>x[0]+' = '+x[1]).join('\n')).join('\n\n');let b=new Blob([t],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Vocabulaire-Lycee.txt';a.click();}
+loadVocab();
+</script>
+</body>
+</html>
