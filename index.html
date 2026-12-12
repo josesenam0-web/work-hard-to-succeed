@@ -138,4 +138,73 @@ perfect:{t:'🇬🇧 PRESENT PERFECT',lec:'HAVE / HAS + Participe passé.<br>I h
 accord:{t:'🇫🇷 ACCORD DU PARTICIPE PASSÉ',lec:'Avec ÊTRE : accord avec le sujet. Elle EST allée.<br>Avec AVOIR : accord avec COD avant. Les livres que j\'ai lus.',ex:'Les filles sont allées.',q:'Accorde : Elles sont (aller) à l\'école.',rep:['allées']}
 };
 function loadGram(){let k=document.getElementById('gramChoix').value;let g=GRAM[k];document.getElementById('gramContent').innerHTML='<h3>'+g.t+'</h3><p><b>LEÇON :</b><br>'+g.lec+'</p><p><b>EXEMPLE :</b> '+g.ex+'</p>';document.getElementById('gramQuiz').innerHTML='<p><b>'+g.q+'</b></p><input id="repGram" placeholder="Ta réponse..."><button class="btn" onclick="checkGram(\''+k+'\')">Vérifier</button>';document.getElementById('gramResult').innerText=''}
-function checkGram(k){let v=document.getElementById('repGram').value.toLowerCase().trim();if(GRAM[k].rep.some(r=>v.includes(r)))document.getElementById('gramResult').innerText='✅ Bravo !';else document.getElementById('gramResult').innerText='❌ Pas tout à fait. Réponse : '+GRAM[k].rep[0]}
+function checkGram(k){let v=document.getElementById('repGram').value.toLowerCase().trim();if(GRAM[k].rep.some(r=>v.includes(r)))document.getElementById('gramResult').innerText='✅ Bravo !';else document.getElementById('gramResult').innerText='❌ Pas tout à fait. Réponse : '+GRAM[k].rep[0]}// REDACTION LYCÉE
+const REDAC={
+dissertFR:{t:'🇫🇷 DISSERTATION LYCÉE',c:'<b>INTRO :</b> Accroche + Problématique + Plan.<br><b>Ex :</b> De nos jours, la liberté fait débat. La liberté est-elle sans limites ? Nous verrons d\'abord que la liberté est nécessaire, puis qu\'elle a des limites.<br><b>DÉVELOPPEMENT :</b> I. Thèse + Argument + Exemple. II. Antithèse + Argument + Exemple. III. Synthèse.<br><b>CONCLUSION :</b> Réponse + Ouverture.'},
+commentaire:{t:'🇫🇷 COMMENTAIRE COMPOSÉ',c:'<b>INTRO :</b> Présenter auteur, œuvre, thème.<br><b>DÉVELOPPEMENT :</b> I. Première idée du texte + citations. II. Deuxième idée + citations.<br><b>CONCLUSION :</b> Bilan + Ouverture.<br><b>Conseil :</b> Toujours citer le texte entre guillemets.'},
+dissertEN:{t:'🇬🇧 ESSAY LYCÉE',c:'<b>INTRO :</b> Nowadays, ... Is ... ? This essay will first..., then...<br><b>BODY :</b> Firstly, ... For example... Secondly, ... However, ...<br><b>CONCLUSION :</b> In conclusion, I think...'},
+lettre:{t:'✉️ LETTRE ARGUMENTATIVE',c:'<b>FR :</b> Lomé, le 12 décembre 2026<br>Cher ami, Je t\'écris pour te convaincre que... D\'abord... Ensuite... En conclusion...<br><b>EN :</b> Dear friend, I am writing to convince you that... Firstly... Finally...'}
+};
+function loadRedac(){let k=document.getElementById('redacChoix').value;document.getElementById('redacContent').innerHTML='<h3>'+REDAC[k].t+'</h3><p>'+REDAC[k].c+'</p>'}
+function corrigerRedac(){let t=document.getElementById('brouillon').value;let r='';if(t.length<20)r='❌ Trop court. Écris au moins 3 phrases.';else{r='✅ Longueur OK.<br>';if(t.toLowerCase().includes('de nos jours')||t.toLowerCase().includes('nowadays'))r+='✅ Bonne accroche.<br>';else r+='⚠️ Ajoute : De nos jours,... / Nowadays,...<br>';if(t.toLowerCase().includes('d\'abord')||t.toLowerCase().includes('first'))r+='✅ Connecteurs OK.<br>';else r+='⚠️ Ajoute : D\'abord, Ensuite, Enfin.<br>';if(t.toLowerCase().includes('conclusion'))r+='✅ Conclusion OK.<br>';else r+='⚠️ Ajoute : En conclusion,...<br>';}document.getElementById('correctionRedac').innerHTML=r}
+
+// TRADUCTION LYCÉE
+const DICT={these:'Thesis',antithese:'Antithesis',synthese:'Synthesis',argument:'Argument',convaincre:'To convince',persuader:'To persuade',neanmoins:'Nevertheless',enoutre:'Moreover',parconsequent:'Consequently',liberte:'Freedom',egalite:'Equality',justice:'Justice',verite:'Truth',conscience:'Conscience',bonheur:'Happiness',devoir:'Duty',desir:'Desire',democratie:'Democracy',citoyen:'Citizen',culture:'Culture',tradition:'Tradition',environnement:'Environment',pollution:'Pollution',metaphore:'Metaphor',ironie:'Irony',narrateur:'Narrator'};
+const PHRASES=[['La liberté est-elle sans limites ?','Is freedom without limits ?'],['D\'abord, la liberté est nécessaire','Firstly, freedom is necessary'],['En outre, elle a des limites','Moreover, it has limits'],['En conclusion, je pense que','In conclusion, I think that'],['Par conséquent, nous devons','Consequently, we must'],['Il faut que nous réfléchissions','We must think'],['Je suis convaincu que','I am convinced that'],['Cependant, on peut dire que','However, we can say that']];
+function traduire(){let mot=document.getElementById('motTrad').value.toLowerCase().trim().replace(/[^a-z ]/g,'');let sens=document.getElementById('sensTrad').value;let res='';if(sens==='fr-en'){let p=PHRASES.find(x=>x[0].toLowerCase()===document.getElementById('motTrad').value.toLowerCase().trim());if(p)res='<b>'+p[0]+'</b> = <b>'+p[1]+'</b>';else if(DICT[mot])res='<b>'+mot+'</b> = <b>'+DICT[mot]+'</b>';else res='❌ Essaie : thèse, néanmoins, liberté, convaincre...';}else{let p=PHRASES.find(x=>x[1].toLowerCase()===document.getElementById('motTrad').value.toLowerCase().trim());if(p)res='<b>'+p[1]+'</b> = <b>'+p[0]+'</b>';else res='❌ Essaie : thesis, freedom, nevertheless...';}document.getElementById('resTrad').innerHTML=res}
+function loadPhrases(){document.getElementById('phrasesRapides').innerHTML=PHRASES.map(p=>'<p><b>'+p[0]+'</b> = '+p[1]+'</p>').join('')}
+
+// BIBLIOTHÈQUE LYCÉE
+const LIVRES=[
+{t:'Femme noire',a:'Senghor',cat:'af',type:'poesie',res:'Célèbre la femme africaine. Négritude.'},
+{t:'Cahier d\'un retour au pays natal',a:'Césaire',cat:'af',type:'poesie',res:'Fondateur de la Négritude.'},
+{t:'Les Misérables',a:'Victor Hugo',cat:'fr',type:'roman',res:'Jean Valjean. On peut changer.'},
+{t:'Le Petit Prince',a:'Saint-Exupéry',cat:'fr',type:'roman',res:'L\'essentiel est invisible pour les yeux.'},
+{t:'L\'Étranger',a:'Camus',cat:'fr',type:'roman',res:'Meursault. L\'absurde.'},
+{t:'L\'Avare',a:'Molière',cat:'fr',type:'theatre',res:'Harpagon et l\'argent.'},
+{t:'Le Cid',a:'Corneille',cat:'fr',type:'theatre',res:'Honneur et amour.'},
+{t:'Phèdre',a:'Racine',cat:'fr',type:'theatre',res:'Tragédie. Amour interdit.'},
+{t:'Les Fleurs du Mal',a:'Baudelaire',cat:'fr',type:'poesie',res:'Le beau et le mal.'},
+{t:'Candide',a:'Voltaire',cat:'fr',type:'roman',res:'Il faut cultiver notre jardin.'},
+{t:'Germinal',a:'Zola',cat:'fr',type:'roman',res:'Grève des mineurs.'},
+{t:'Madame Bovary',a:'Flaubert',cat:'fr',type:'roman',res:'Rêve et réalité.'},
+{t:'Romeo and Juliet',a:'Shakespeare',cat:'en',type:'theatre',res:'Amour et haine.'},
+{t:'Hamlet',a:'Shakespeare',cat:'en',type:'theatre',res:'To be or not to be.'},
+{t:'1984',a:'Orwell',cat:'en',type:'roman',res:'Big Brother. Liberté.'},
+{t:'Pride and Prejudice',a:'Jane Austen',cat:'en',type:'roman',res:'Ne pas juger trop vite.'},
+{t:'Things Fall Apart',a:'Achebe',cat:'af',type:'roman',res:'Nigeria et colonisation.'},
+{t:'Une si longue lettre',a:'Mariama Bâ',cat:'af',type:'roman',res:'Condition de la femme.'},
+{t:'L\'Enfant noir',a:'Camara Laye',cat:'af',type:'roman',res:'Enfance en Guinée.'},
+{t:'Les Soleils des indépendances',a:'Kourouma',cat:'af',type:'roman',res:'Indépendances décevantes.'},
+{t:'L\'Aventure ambiguë',a:'Cheikh Hamidou Kane',cat:'af',type:'roman',res:'Deux cultures.'},
+{t:'Les Bouts de bois de Dieu',a:'Sembène Ousmane',cat:'af',type:'roman',res:'Grève Dakar-Niger.'},
+{t:'Contes du Togo',a:'Contes Togolais',cat:'tg',type:'roman',res:'Sagesse africaine. Anansi.'},
+{t:'Le Cid - résumé',a:'Corneille',cat:'fr',type:'theatre',res:'Voir Le Cid.'}
+];
+function filtrerLivres(){let q=document.getElementById('searchLivre').value.toLowerCase();let cat=document.getElementById('catLivre').value;let list=LIVRES.filter(l=>(cat==='tous'||l.cat===cat||l.type===cat)&&(l.t.toLowerCase().includes(q)||l.a.toLowerCase().includes(q)));document.getElementById('nbLivres').innerText=list.length+' livres trouvés';document.getElementById('listeLivres').innerHTML=list.map(l=>'<p><b>📖 '+l.t+'</b> - ✍️ '+l.a+'<br>'+l.res+'</p>').join('')}
+
+// ÉCRIVAINS LYCÉE
+const ECRIVAINS=[
+{n:'Senghor',cat:'af',pays:'Sénégal',dates:'1906-2001',livre:'Femme noire',cit:'La Négritude.'},
+{n:'Césaire',cat:'af',pays:'Martinique',dates:'1913-2008',livre:'Cahier...',cit:'Ma négritude n\'est pas une pierre.'},
+{n:'Victor Hugo',cat:'fr',pays:'France',dates:'1802-1885',livre:'Les Misérables',cit:'Aimer, c\'est agir.'},
+{n:'Molière',cat:'fr',pays:'France',dates:'1622-1673',livre:'L\'Avare',cit:'Le théâtre.'},
+{n:'Voltaire',cat:'fr',pays:'France',dates:'1694-1778',livre:'Candide',cit:'Cultiver notre jardin.'},
+{n:'Camus',cat:'fr',pays:'France',dates:'1913-1960',livre:'L\'Étranger',cit:'L\'absurde.'},
+{n:'Baudelaire',cat:'fr',pays:'France',dates:'1821-1867',livre:'Les Fleurs du Mal',cit:'Le beau.'},
+{n:'Shakespeare',cat:'en',pays:'Angleterre',dates:'1564-1616',livre:'Hamlet',cit:'To be or not to be.'},
+{n:'Orwell',cat:'en',pays:'Angleterre',dates:'1903-1950',livre:'1984',cit:'Big Brother.'},
+{n:'Jane Austen',cat:'en',pays:'Angleterre',dates:'1775-1817',livre:'Pride and Prejudice',cit:'Préjugés.'},
+{n:'Achebe',cat:'af',pays:'Nigeria',dates:'1930-2013',livre:'Things Fall Apart',cit:'Le monde s\'effondre.'},
+{n:'Mariama Bâ',cat:'af',pays:'Sénégal',dates:'1929-1981',livre:'Une si longue lettre',cit:'Femme.'},
+{n:'Kourouma',cat:'af',pays:'Côte d\'Ivoire',dates:'1927-2003',livre:'Les Soleils...',cit:'Allah n\'est pas obligé.'},
+{n:'Kossi Efoui',cat:'tg',pays:'Togo',dates:'1962-',livre:'La Fabrique...',cit:'Écrivain togolais.'},
+{n:'Sami Tchak',cat:'tg',pays:'Togo',dates:'1960-',livre:'Place des Fêtes',cit:'Écrivain togolais.'},
+{n:'Cheikh Hamidou Kane',cat:'af',pays:'Sénégal',dates:'1928-',livre:'L\'Aventure ambiguë',cit:'Deux cultures.'}
+];
+function showEcrivain(n){let e=ECRIVAINS.find(x=>x.n===n);if(e)document.getElementById('detailEcrivain').innerHTML='<h3>✍️ '+e.n+'</h3><p>'+e.pays+' | '+e.dates+'<br>Livre : '+e.livre+'<br>Citation : '+e.cit+'</p>'}
+function filtrerEcrivains(){let q=document.getElementById('searchEcrivain').value.toLowerCase();let cat=document.getElementById('catEcrivain').value;let mk=(c)=>ECRIVAINS.filter(e=>(cat==='tous'||e.cat===cat)&&e.cat===c&&e.n.toLowerCase().includes(q)).map(e=>'<button class="btn" onclick="showEcrivain(\''+e.n+'\')">'+e.n+'</button>').join(' ');document.getElementById('listFR').innerHTML='<h3>🇫🇷 Français</h3>'+mk('fr');document.getElementById('listEN').innerHTML='<h3>🇬🇧 Anglais</h3>'+mk('en');document.getElementById('listAF').innerHTML='<h3>🌍 Africains</h3>'+mk('af');document.getElementById('listTG').innerHTML='<h3>🇹🇬 Togolais</h3>'+mk('tg');}
+loadVocab();loadGram();loadRedac();loadPhrases();filtrerLivres();filtrerEcrivains();showEcrivain('Senghor');
+</script>
+</body>
+  </html>
