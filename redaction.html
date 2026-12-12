@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Rédaction Lycée</title>
+<style>body{font-family:Arial;margin:0;background:#fff3e0}header{background:#ff6d00;color:#fff;padding:15px;text-align:center}
+.card{background:#fff;margin:12px;padding:15px;border-radius:12px}
+.btn{background:#ff6d00;color:#fff;border:none;padding:10px;border-radius:10px;margin:4px}
+select,input,textarea{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:1px solid #ddd}
+a{color:#fff}</style>
+</head><body>
+<header><h1>📝 RÉDACTION / DISSERTATION LYCÉE - SEULE</h1><p><a href="index.html">← Retour Accueil</a></p></header>
+
+<div class="card">
+<h2>Choisis ton type :</h2>
+<select id="redacChoix" onchange="loadRedac()">
+<option value="dissertFR">🇫🇷 Dissertation - Français Lycée</option>
+<option value="commentaire">🇫🇷 Commentaire Composé - Lycée</option>
+<option value="dissertEN">🇬🇧 Essay - Anglais Lycée</option>
+<option value="lettre">✉️ Lettre Argumentative</option>
+</select>
+<div id="redacContent"></div>
+<button class="btn" onclick="telechargerRedac()">📥 Télécharger cette méthode</button>
+</div>
+
+<div class="card">
+<h2>✍️ Ton brouillon - Vérifie ta structure</h2>
+<textarea id="brouillon" rows="6" placeholder="Écris ton introduction : De nos jours, ..."></textarea>
+<button class="btn" onclick="corrigerRedac()">✅ Vérifier ma structure</button>
+<button class="btn" onclick="telechargerMaRedac()">📥 Télécharger MA Rédaction</button>
+<div id="correctionRedac"></div>
+</div>
+
+<div class="card">
+<h2>📚 Sujets Lycée pour t'entraîner</h2>
+<p>🇫🇷 FR : "La liberté est-elle sans limites ?"<br>
+🇫🇷 FR : "Le travail libère-t-il l'homme ?"<br>
+🇫🇷 FR : "Faut-il toujours dire la vérité ?"<br>
+🇬🇧 EN : "Is freedom without limits ?"<br>
+🇬🇧 EN : "Does work free man ?"<br>
+🇬🇧 EN : "Is phone good or bad ?"</p>
+</div>
+
+<script>
+const REDAC={
+dissertFR:{t:'🇫🇷 DISSERTATION LYCÉE',c:'<b>INTRO :</b> Accroche + Problématique + Plan.<br><b>Ex :</b> De nos jours, la liberté fait débat. La liberté est-elle sans limites ? Nous verrons d\'abord que la liberté est nécessaire, puis qu\'elle a des limites.<br><br><b>DÉVELOPPEMENT :</b><br>I. Thèse + Argument + Exemple.<br>II. Antithèse + Argument + Exemple.<br>III. Synthèse.<br><br><b>CONCLUSION :</b> Réponse + Ouverture.'},
+commentaire:{t:'🇫🇷 COMMENTAIRE COMPOSÉ',c:'<b>INTRO :</b> Présenter auteur, œuvre, thème.<br><b>DÉVELOPPEMENT :</b> I. Première idée + citations. II. Deuxième idée + citations.<br><b>CONCLUSION :</b> Bilan + Ouverture.<br><b>Conseil :</b> Toujours citer entre guillemets " ... ".'},
+dissertEN:{t:'🇬🇧 ESSAY LYCÉE',c:'<b>INTRO :</b> Nowadays, ... Is ... ? This essay will first..., then...<br><b>BODY :</b> Firstly, ... For example... Secondly, ... However, ...<br><b>CONCLUSION :</b> In conclusion, I think...'},
+lettre:{t:'✉️ LETTRE ARGUMENTATIVE',c:'<b>FR :</b> Lomé, le 12 décembre 2026<br>Cher ami, Je t\'écris pour te convaincre que... D\'abord... Ensuite... En conclusion... Ton ami.<br><br><b>EN :</b> Lome, 12th December 2026<br>Dear friend, I am writing to convince you that... Firstly... Finally... Your friend.'}
+};
+function loadRedac(){let k=document.getElementById('redacChoix').value;document.getElementById('redacContent').innerHTML='<h3>'+REDAC[k].t+'</h3><p>'+REDAC[k].c+'</p>'}
+function corrigerRedac(){let t=document.getElementById('brouillon').value;let r='';if(t.length<20)r='❌ Trop court. Écris au moins 3 phrases.';else{r='✅ Longueur OK.<br>';if(t.toLowerCase().includes('de nos jours')||t.toLowerCase().includes('nowadays'))r+='✅ Bonne accroche.<br>';else r+='⚠️ Ajoute : De nos jours,... / Nowadays,...<br>';if(t.toLowerCase().includes('d\'abord')||t.toLowerCase().includes('first'))r+='✅ Connecteurs OK.<br>';else r+='⚠️ Ajoute : D\'abord, Ensuite, Enfin.<br>';if(t.toLowerCase().includes('conclusion'))r+='✅ Conclusion OK.<br>';else r+='⚠️ Ajoute : En conclusion,...<br>';}document.getElementById('correctionRedac').innerHTML=r}
+function telechargerRedac(){let k=document.getElementById('redacChoix').value;let t=REDAC[k].t+'\n\n'+REDAC[k].c.replace(/<br>/g,'\n').replace(/<b>/g,'').replace(/<\/b>/g,'');let b=new Blob([t],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Redaction-'+k+'.txt';a.click();}
+function telechargerMaRedac(){let t=document.getElementById('brouillon').value;if(!t){alert('Écris d\'abord ta rédaction !');return;}let b=new Blob(['MA REDACTION\n\n'+t],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Ma-Redaction.txt';a.click();}
+loadRedac();
+</script></body></html>
