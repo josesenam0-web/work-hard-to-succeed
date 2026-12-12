@@ -29,3 +29,33 @@ input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd
 <h2>Bienvenue 👋</h2>
 <p>Choisis une matière en haut. Sans IA, simple et rapide.</p>
 </div>
+<div id="vocab" class="card hidden">
+<h2>📖 Vocabulaire LYCÉE - Seconde / 1ère / Terminale</h2>
+<select id="vocabCat" onchange="loadVocab()">
+<option value="dissert">📝 Dissertation / Argumentation</option>
+<option value="litteraire">📚 Vocabulaire Littéraire</option>
+<option value="philo">🤔 Philosophie / Idées</option>
+<option value="science">🔬 Science / Environnement</option>
+<option value="societe">🌍 Société / Politique</option>
+</select>
+<h1 id="flashCard" style="text-align:center">Clique Mot suivant</h1>
+<p id="flashTrad" style="text-align:center">???</p>
+<button class="btn" onclick="nextVocab()">🔀 Mot suivant</button>
+<button class="btn" onclick="revealVocab()">👁️ Traduction + Exemple</button>
+<div id="vocabList"></div>
+</div>
+
+<div id="gram" class="card hidden">
+<h2>✏️ Grammaire LYCÉE</h2>
+<select id="gramChoix" onchange="loadGram()">
+<option value="subjonctif">🇫🇷 Subjonctif - Français</option>
+<option value="conditionnel">🇫🇷 Conditionnel / Hypothèse - Français</option>
+<option value="passive">🇬🇧 Voix Passive - Anglais</option>
+<option value="reported">🇬🇧 Discours Indirect - Anglais</option>
+<option value="perfect">🇬🇧 Present Perfect - Anglais</option>
+<option value="accord">🇫🇷 Accord du Participe Passé - Français</option>
+</select>
+<div id="gramContent"></div>
+<div id="gramQuiz"></div>
+<p id="gramResult"></p>
+</div>
