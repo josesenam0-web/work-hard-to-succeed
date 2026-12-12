@@ -90,3 +90,25 @@ input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd
 <h3>⚡ Phrases de Dissertation :</h3>
 <div id="phrasesRapides"></div>
   </div>
+<div id="biblio" class="card hidden">
+<h2>📚 Bibliothèque LYCÉE</h2>
+<p>Les livres du programme de Seconde / 1ère / Terminale.</p>
+<input id="searchLivre" placeholder="🔍 Cherche : Senghor, Hugo, Camus, Césaire..." oninput="filtrerLivres()">
+<select id="catLivre" onchange="filtrerLivres()">
+<option value="tous">Tous les livres</option>
+<option value="fr">🇫🇷 Littérature Française</option>
+<option value="en">🇬🇧 Littérature Anglaise</option>
+<option value="af">🌍 Littérature Africaine</option>
+<option value="tg">🇹🇬 Littérature Togolaise</option>
+<option value="poesie">✍️ Poésie</option>
+<option value="theatre">🎭 Théâtre</option>
+<option value="roman">📖 Roman</option>
+</select>
+<p id="nbLivres"></p>
+<div id="listeLivres"></div>
+</div>
+
+<div id="ecrivains" class="card hidden">
+<h2>✍️ Écrivains LYCÉE</h2>
+<p>Clique sur un nom pour voir : pays, dates, livre, citation.</p>
+<input
