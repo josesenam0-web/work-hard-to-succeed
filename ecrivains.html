@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Écrivains Lycée</title>
+<style>body{font-family:Arial;margin:0;background:#eeeeee}header{background:#222;color:#fff;padding:15px;text-align:center}
+.card{background:#fff;margin:12px;padding:15px;border-radius:12px}
+.btn{background:#222;color:#fff;border:none;padding:10px;border-radius:10px;margin:4px}
+select,input{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:1px solid #ddd}
+a{color:#fff}.nom{display:inline-block;background:#f0f0f0;padding:7px 11px;border-radius:20px;margin:3px;cursor:pointer}</style>
+</head><body>
+<header><h1>✍️ ÉCRIVAINS LYCÉE - SEULS</h1><p><a href="index.html">← Retour Accueil</a></p></header>
+
+<div class="card">
+<h2>🔍 Cherche un écrivain :</h2>
+<input id="searchEcrivain" placeholder="Cherche : Senghor, Hugo, Césaire, Achebe..." oninput="filtrerEcrivains()">
+<select id="catEcrivain" onchange="filtrerEcrivains()">
+<option value="tous">Tous les écrivains</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 Anglais</option>
+<option value="af">🌍 Africains</option>
+<option value="tg">🇹🇬 Togolais</option>
+</select>
+<button class="btn" onclick="telechargerEcrivains()">📥 Télécharger la liste des écrivains</button>
+<div id="detailEcrivain" style="background:#fff8e1;padding:12px;border-radius:10px;margin-top:10px"></div>
+</div>
+
+<div class="card"><h3>🇫🇷 Français</h3><div id="listFR"></div></div>
+<div class="card"><h3>🇬🇧 Anglais</h3><div id="listEN"></div></div>
+<div class="card"><h3>🌍 Africains</h3><div id="listAF"></div></div>
+<div class="card"><h3>🇹🇬 Togolais</h3><div id="listTG"></div></div>
+
+<script>
+const ECRIVAINS=[
+{n:'Senghor',cat:'af',pays:'Sénégal',dates:'1906-2001',livre:'Femme noire',cit:'La Négritude = être fier d\'être noir.'},
+{n:'Césaire',cat:'af',pays:'Martinique',dates:'1913-2008',livre:'Cahier d\'un retour au pays natal',cit:'Ma négritude n\'est pas une pierre.'},
+{n:'Damas',cat:'af',pays:'Guyane',dates:'1912-1978',livre:'Pigments',cit:'Co-fondateur de la Négritude.'},
+{n:'Victor Hugo',cat:'fr',pays:'France',dates:'1802-1885',livre:'Les Misérables',cit:'Aimer, c\'est agir.'},
+{n:'Molière',cat:'fr',pays:'France',dates:'1622-1673',livre:'L\'Avare',cit:'Le théâtre, c\'est la vie.'},
+{n:'Voltaire',cat:'fr',pays:'France',dates:'1694-1778',livre:'Candide',cit:'Il faut cultiver notre jardin.'},
+{n:'Camus',cat:'fr',pays:'France',dates:'1913-1960',livre:'L\'Étranger',cit:'L\'absurde, c\'est la vie sans sens.'},
+{n:'Baudelaire',cat:'fr',pays:'France',dates:'1821-1867',livre:'Les Fleurs du Mal',cit:'Le beau peut sortir du mal.'},
+{n:'Flaubert',cat:'fr',pays:'France',dates:'1821-1880',livre:'Madame Bovary',cit:'L\'homme n\'est rien, l\'œuvre est tout.'},
+{n:'Zola',cat:'fr',pays:'France',dates:'1840-1902',livre:'Germinal',cit:'J\'accuse !'},
+{n:'Corneille',cat:'fr',pays:'France',dates:'1606-1684',livre:'Le Cid',cit:'À vaincre sans péril, on triomphe sans gloire.'},
+{n:'Racine',cat:'fr',pays:'France',dates:'1639-1699',livre:'Phèdre',cit:'Tragédie.'},
+{n:'Shakespeare',cat:'en',pays:'Angleterre',dates:'1564-1616',livre:'Hamlet',cit:'To be or not to be.'},
+{n:'Orwell',cat:'en',pays:'Angleterre',dates:'1903-1950',livre:'1984',cit:'Big Brother is watching you.'},
+{n:'Jane Austen',cat:'en',pays:'Angleterre',dates:'1775-1817',livre:'Pride and Prejudice',cit:'Ne pas juger trop vite.'},
+{n:'Dickens',cat:'en',pays:'Angleterre',dates:'1812-1870',livre:'Oliver Twist',cit:'Le courage face à la pauvreté.'},
+{n:'Achebe',cat:'af',pays:'Nigeria',dates:'1930-2013',livre:'Things Fall Apart',cit:'Le monde s\'effondre.'},
+{n:'Mariama Bâ',cat:'af',pays:'Sénégal',dates:'1929-1981',livre:'Une si longue lettre',cit:'La femme doit se battre.'},
+{n:'Kourouma',cat:'af',pays:'Côte d\'Ivoire',dates:'1927-2003',livre:'Les Soleils des indépendances',cit:'Allah n\'est pas obligé.'},
+{n:'Camara Laye',cat:'af',pays:'Guinée',dates:'1928-1980',livre:'L\'Enfant noir',cit:'Enfance en Afrique.'},
+{n:'Sembène Ousmane',cat:'af',pays:'Sénégal',dates:'1923-2007',livre:'Les Bouts de bois de Dieu',cit:'Père du cinéma africain.'},
+{n:'Cheikh Hamidou Kane',cat:'af',pays:'Sénégal',dates:'1928-',livre:'L\'Aventure ambiguë',cit:'Entre deux cultures.'},
+{n:'Kossi Efoui',cat:'tg',pays:'Togo',dates:'1962-',livre:'La Fabrique des cérémonies',cit:'Écrivain togolais majeur.'},
+{n:'Sami Tchak',cat:'tg',pays:'Togo',dates:'1960-',livre:'Place des Fêtes',cit:'Écrivain togolais.'},
+{n:'Kangni Alem',cat:'tg',pays:'Togo',dates:'1966-',livre:'Cola Cola Jazz',cit:'Écrivain togolais.'},
+{n:'Théo Ananissoh',cat:'tg',pays:'Togo',dates:'1962-',livre:'Lisahohé',cit:'Écrivain togolais.'}
+];
+function showEcrivain(n){let e=ECRIVAINS.find(x=>x.n===n);if(e)document.getElementById('detailEcrivain').innerHTML='<h3>✍️ '+e.n+'</h3><p><b>Pays :</b> '+e.pays+' | <b>Dates :</b> '+e.dates+'<br><b>Livre :</b> '+e.livre+'<br><b>Citation :</b> '+e.cit+'</p>'}
+function filtrerEcrivains(){let q=document.getElementById('searchEcrivain').value.toLowerCase();let cat=document.getElementById('catEcrivain').value;let mk=(c)=>ECRIVAINS.filter(e=>(cat==='tous'||e.cat===cat)&&e.cat===c&&e.n.toLowerCase().includes(q)).map(e=>'<span class="nom" onclick="showEcrivain(\''+e.n.replace(/'/g,"\\'")+'\')">'+e.n+'</span>').join('');document.getElementById('listFR').innerHTML=mk('fr');document.getElementById('listEN').innerHTML=mk('en');document.getElementById('listAF').innerHTML=mk('af');document.getElementById('listTG').innerHTML=mk('tg');}
+function telechargerEcrivains(){let t='ECRIVAINS LYCEE\n\n'+ECRIVAINS.map(e=>e.n+' - '+e.pays+' ('+e.dates+') - Livre: '+e.livre+' - '+e.cit).join('\n');let b=new Blob([t],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Ecrivains-Lycee.txt';a.click();}
+filtrerEcrivains();showEcrivain('Senghor');
+</script></body></html>
