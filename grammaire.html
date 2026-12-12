@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Grammaire Lycée</title>
+<style>body{font-family:Arial;margin:0;background:#e8f5e9}header{background:#00c853;color:#fff;padding:15px;text-align:center}
+.card{background:#fff;margin:12px;padding:15px;border-radius:12px}
+.btn{background:#00c853;color:#fff;border:none;padding:10px;border-radius:10px;margin:4px}
+select,input{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:1px solid #ddd}
+a{color:#fff}</style>
+</head><body>
+<header><h1>✏️ GRAMMAIRE LYCÉE - SEULE</h1><p><a href="index.html">← Retour Accueil</a></p></header>
+
+<div class="card">
+<h2>Choisis ta leçon :</h2>
+<select id="gramChoix" onchange="loadGram()">
+<option value="subjonctif">🇫🇷 Subjonctif - Français</option>
+<option value="conditionnel">🇫🇷 Conditionnel / Hypothèse - Français</option>
+<option value="passive">🇬🇧 Voix Passive - Anglais</option>
+<option value="reported">🇬🇧 Discours Indirect - Anglais</option>
+<option value="perfect">🇬🇧 Present Perfect - Anglais</option>
+<option value="accord">🇫🇷 Accord du Participe Passé - Français</option>
+</select>
+<div id="gramContent"></div>
+<h3>📝 Exercice</h3>
+<div id="gramQuiz"></div>
+<p id="gramResult"></p>
+<button class="btn" onclick="telechargerGram()">📥 Télécharger cette leçon</button>
+</div>
+
+<script>
+const GRAM={
+subjonctif:{t:'🇫🇷 SUBJONCTIF',lec:'Après : Il faut que, Je veux que, Il est important que.<br>Que je sois, Que tu viennes, Qu\'il fasse, Que nous ayons, Que vous soyez, Qu\'ils fassent.',ex:'Il faut que tu viennes.',q:'Complète : Il faut que nous (être) là.',rep:['soyons']},
+conditionnel:{t:'🇫🇷 CONDITIONNEL',lec:'Si + Imparfait, Conditionnel présent.<br>Si j\'avais de l\'argent, j\'achèterais une maison.',ex:'Si j\'étais riche, je voyagerais.',q:'Complète : Si j\'avais le temps, je (lire) plus.',rep:['lirais']},
+passive:{t:'🇬🇧 VOIX PASSIVE',lec:'BE + Participe passé.<br>They write the book -> The book IS WRITTEN.',ex:'The book was written by Senghor.',q:'Mets au passif : They build the school.',rep:['is built','was built']},
+reported:{t:'🇬🇧 DISCOURS INDIRECT',lec:'He says : "I am happy" -> He says that he IS happy.<br>He said : "I am happy" -> He said that he WAS happy.',ex:'He said that he was tired.',q:'Transforme : He said "I love school".',rep:['loved']},
+perfect:{t:'🇬🇧 PRESENT PERFECT',lec:'HAVE / HAS + Participe passé.<br>I have lived here since 2020.',ex:'I have seen this film.',q:'Complète : She ___ (finish) her homework.',rep:['has finished']},
+accord:{t:'🇫🇷 ACCORD DU PARTICIPE PASSÉ',lec:'Avec ÊTRE : accord avec le sujet. Elle EST allée.<br>Avec AVOIR : accord avec COD avant. Les livres que j\'ai lus.',ex:'Les filles sont allées.',q:'Accorde : Elles sont (aller) à l\'école.',rep:['allées']}
+};
+function loadGram(){let k=document.getElementById('gramChoix').value;let g=GRAM[k];document.getElementById('gramContent').innerHTML='<h3>'+g.t+'</h3><p><b>LEÇON :</b><br>'+g.lec+'</p><p><b>EXEMPLE :</b> '+g.ex+'</p>';document.getElementById('gramQuiz').innerHTML='<p><b>'+g.q+'</b></p><input id="repGram" placeholder="Ta réponse..."><button class="btn" onclick="checkGram(\''+k+'\')">Vérifier</button>';document.getElementById('gramResult').innerText=''}
+function checkGram(k){let v=document.getElementById('repGram').value.toLowerCase().trim();if(GRAM[k].rep.some(r=>v.includes(r)))document.getElementById('gramResult').innerText='✅ Bravo !';else document.getElementById('gramResult').innerText='❌ Pas tout à fait. Réponse : '+GRAM[k].rep[0]}
+function telechargerGram(){let k=document.getElementById('gramChoix').value;let g=GRAM[k];let t=g.t+'\n\nLECON:\n'+g.lec.replace(/<br>/g,'\n')+'\n\nEXEMPLE:\n'+g.ex+'\n\nEXERCICE:\n'+g.q+'\nRéponse: '+g.rep[0];let b=new Blob([t],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Grammaire-'+k+'.txt';a.click();}
+loadGram();
+</script>
+</body>
+</html>
