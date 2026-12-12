@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Bibliothèque Lycée</title>
+<style>body{font-family:Arial;margin:0;background:#fce4ec}header{background:#e91e63;color:#fff;padding:15px;text-align:center}
+.card{background:#fff;margin:12px;padding:15px;border-radius:12px}
+.btn{background:#e91e63;color:#fff;border:none;padding:10px;border-radius:10px;margin:4px}
+select,input{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:1px solid #ddd}
+a{color:#fff}.livre{background:#f8f9ff;padding:12px;border-radius:10px;margin:6px 0}</style>
+</head><body>
+<header><h1>📚 BIBLIOTHÈQUE LYCÉE - SEULE</h1><p><a href="index.html">← Retour Accueil</a></p></header>
+
+<div class="card">
+<h2>🔍 Cherche un livre :</h2>
+<input id="searchLivre" placeholder="Cherche : Senghor, Hugo, Camus, Césaire..." oninput="filtrerLivres()">
+<select id="catLivre" onchange="filtrerLivres()">
+<option value="tous">Tous les livres</option>
+<option value="fr">🇫🇷 Française</option>
+<option value="en">🇬🇧 Anglaise</option>
+<option value="af">🌍 Africaine</option>
+<option value="tg">🇹🇬 Togolaise</option>
+<option value="poesie">✍️ Poésie</option>
+<option value="theatre">🎭 Théâtre</option>
+<option value="roman">📖 Roman</option>
+</select>
+<button class="btn" onclick="telechargerLivres()">📥 Télécharger la liste des livres</button>
+<p id="nbLivres"></p>
+<div id="listeLivres"></div>
+</div>
+
+<script>
+const LIVRES=[
+{t:'Femme noire',a:'Senghor',cat:'af',type:'poesie',res:'Célèbre la femme africaine. Négritude.'},
+{t:'Cahier d\'un retour au pays natal',a:'Césaire',cat:'af',type:'poesie',res:'Fondateur de la Négritude.'},
+{t:'Les Misérables',a:'Victor Hugo',cat:'fr',type:'roman',res:'Jean Valjean. On peut changer.'},
+{t:'Le Petit Prince',a:'Saint-Exupéry',cat:'fr',type:'roman',res:'L\'essentiel est invisible pour les yeux.'},
+{t:'L\'Étranger',a:'Camus',cat:'fr',type:'roman',res:'Meursault. L\'absurde.'},
+{t:'L\'Avare',a:'Molière',cat:'fr',type:'theatre',res:'Harpagon et l\'argent.'},
+{t:'Le Cid',a:'Corneille',cat:'fr',type:'theatre',res:'Honneur et amour.'},
+{t:'Phèdre',a:'Racine',cat:'fr',type:'theatre',res:'Tragédie. Amour interdit.'},
+{t:'Les Fleurs du Mal',a:'Baudelaire',cat:'fr',type:'poesie',res:'Le beau et le mal.'},
+{t:'Candide',a:'Voltaire',cat:'fr',type:'roman',res:'Il faut cultiver notre jardin.'},
+{t:'Germinal',a:'Zola',cat:'fr',type:'roman',res:'Grève des mineurs.'},
+{t:'Madame Bovary',a:'Flaubert',cat:'fr',type:'roman',res:'Rêve et réalité.'},
+{t:'Romeo and Juliet',a:'Shakespeare',cat:'en',type:'theatre',res:'Amour et haine.'},
+{t:'Hamlet',a:'Shakespeare',cat:'en',type:'theatre',res:'To be or not to be.'},
+{t:'1984',a:'Orwell',cat:'en',type:'roman',res:'Big Brother. Liberté.'},
+{t:'Pride and Prejudice',a:'Jane Austen',cat:'en',type:'roman',res:'Ne pas juger trop vite.'},
+{t:'Things Fall Apart',a:'Achebe',cat:'af',type:'roman',res:'Nigeria et colonisation.'},
+{t:'Une si longue lettre',a:'Mariama Bâ',cat:'af',type:'roman',res:'Condition de la femme.'},
+{t:'L\'Enfant noir',a:'Camara Laye',cat:'af',type:'roman',res:'Enfance en Guinée.'},
+{t:'Les Soleils des indépendances',a:'Kourouma',cat:'af',type:'roman',res:'Indépendances décevantes.'},
+{t:'L\'Aventure ambiguë',a:'Cheikh Hamidou Kane',cat:'af',type:'roman',res:'Deux cultures.'},
+{t:'Les Bouts de bois de Dieu',a:'Sembène Ousmane',cat:'af',type:'roman',res:'Grève Dakar-Niger.'},
+{t:'Contes du Togo',a:'Contes Togolais',cat:'tg',type:'roman',res:'Sagesse africaine. Anansi.'},
+{t:'Le Pagne de la misère',a:'Togo',cat:'tg',type:'roman',res:'Vie difficile au Togo.'}
+];
+function filtrerLivres(){let q=document.getElementById('searchLivre').value.toLowerCase();let cat=document.getElementById('catLivre').value;let list=LIVRES.filter(l=>(cat==='tous'||l.cat===cat||l.type===cat)&&(l.t.toLowerCase().includes(q)||l.a.toLowerCase().includes(q)));document.getElementById('nbLivres').innerText=list.length+' livres trouvés';document.getElementById('listeLivres').innerHTML=list.map(l=>'<div class="livre"><b>📖 '+l.t+'</b><br>✍️ '+l.a+' | '+l.type+'<br>'+l.res+'</div>').join('')}
+function telechargerLivres(){let t='BIBLIOTHEQUE LYCEE\n\n'+LIVRES.map(l=>l.t+' - '+l.a+' : '+l.res).join('\n');let b=new Blob([t],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Bibliotheque-Lycee.txt';a.click();}
+filtrerLivres();
+</script></body></html>
