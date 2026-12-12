@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Cours en Ligne</title>
+<style>
+body{font-family:Arial;background:#f2f4ff;margin:0}
+header{background:#4a00e0;color:#fff;padding:15px;text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;background:#fff;padding:10px}
+nav button{border:none;background:#eef2ff;padding:9px 11px;border-radius:20px;font-weight:bold}
+.card{background:#fff;border-radius:12px;padding:15px;margin:12px}
+.hidden{display:none}
+.btn{background:#4a00e0;color:#fff;border:none;padding:10px;border-radius:10px}
+input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:10px}
+</style>
+</head>
+<body>
+<header><h1>🎓 COURS EN LIGNE</h1><p>Français • Anglais • Vocabulaire • Grammaire • Rédaction • Traduction • Bibliothèque • Écrivains</p></header>
+<nav>
+<button onclick="show('accueil')">🏠 Accueil</button>
+<button onclick="show('vocab')">📖 Vocabulaire</button>
+<button onclick="show('gram')">✏️ Grammaire</button>
+<button onclick="show('redac')">📝 Rédaction</button>
+<button onclick="show('trad')">🔄 Traduction</button>
+<button onclick="show('biblio')">📚 Bibliothèque</button>
+<button onclick="show('ecrivains')">✍️ Écrivains</button>
+</nav>
+<div id="accueil" class="card">
+<h2>Bienvenue 👋</h2>
+<p>Choisis une matière en haut. Sans IA, simple et rapide.</p>
+</div>
