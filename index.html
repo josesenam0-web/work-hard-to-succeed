@@ -112,3 +112,30 @@ input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd
 <h2>✍️ Écrivains LYCÉE</h2>
 <p>Clique sur un nom pour voir : pays, dates, livre, citation.</p>
 <input
+<script>
+function show(id){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+
+// VOCABULAIRE LYCÉE
+const VOCAB={
+dissert:[['Thèse','Thesis'],['Antithèse','Antithesis'],['Synthèse','Synthesis'],['Argument','Argument'],['Convaincre','To convince'],['Persuader','To persuade'],['Néanmoins','Nevertheless'],['En outre','Moreover'],['Par conséquent','Consequently'],['Paradoxal','Paradoxical']],
+litteraire:[['Métaphore','Metaphor'],['Allégorie','Allegory'],['Ironie','Irony'],['Hyperbole','Hyperbole'],['Narrateur','Narrator'],['Protagoniste','Protagonist'],['Dénouement','Outcome'],['Intrigue','Plot'],['Style','Style'],['Registre','Register']],
+philo:[['Liberté','Freedom'],['Conscience','Conscience'],['Vérité','Truth'],['Justice','Justice'],['Morale','Morality'],['Existence','Existence'],['Raison','Reason'],['Bonheur','Happiness'],['Devoir','Duty'],['Désir','Desire']],
+science:[['Environnement','Environment'],['Pollution','Pollution'],['Changement climatique','Climate change'],['Énergie','Energy'],['Expérience','Experiment'],['Hypothèse','Hypothesis'],['Conséquence','Consequence'],['Développement durable','Sustainable development'],['Biodiversité','Biodiversity'],['Recherche','Research']],
+societe:[['Démocratie','Democracy'],['Citoyen','Citizen'],['Égalité','Equality'],['Inégalité','Inequality'],['Solidarité','Solidarity'],['Chômage','Unemployment'],['Immigration','Immigration'],['Culture','Culture'],['Tradition','Tradition'],['Mondialisation','Globalization']]
+};
+let vocabIdx=0,vocabCur=null;
+function loadVocab(){vocabIdx=0;let cat=document.getElementById('vocabCat').value;let list=VOCAB[cat];document.getElementById('vocabList').innerHTML=list.map(x=>'<p><b>'+x[0]+'</b> = '+x[1]+'</p>').join('');nextVocab()}
+function nextVocab(){let cat=document.getElementById('vocabCat').value;let list=VOCAB[cat];vocabCur=list[vocabIdx%list.length];vocabIdx++;document.getElementById('flashCard').innerText=vocabCur[0];document.getElementById('flashTrad').innerText='???'}
+function revealVocab(){if(vocabCur)document.getElementById('flashTrad').innerText=vocabCur[0]+' = '+vocabCur[1]}
+
+// GRAMMAIRE LYCÉE
+const GRAM={
+subjonctif:{t:'🇫🇷 SUBJONCTIF',lec:'Après : Il faut que, Je veux que, Il est important que.<br>Que je sois, Que tu viennes, Qu\'il fasse, Que nous ayons, Que vous soyez, Qu\'ils fassent.',ex:'Il faut que tu viennes.',q:'Complète : Il faut que nous (être) là.',rep:['soyons']},
+conditionnel:{t:'🇫🇷 CONDITIONNEL / HYPOTHÈSE',lec:'Si + Imparfait, Conditionnel présent.<br>Si j\'avais de l\'argent, j\'achèterais une maison.',ex:'Si j\'étais riche, je voyagerais.',q:'Complète : Si j\'avais le temps, je (lire) plus.',rep:['lirais']},
+passive:{t:'🇬🇧 VOIX PASSIVE',lec:'BE + Participe passé.<br>They write the book -> The book IS WRITTEN by them.',ex:'The book was written by Senghor.',q:'Mets au passif : They build the school.',rep:['is built','was built']},
+reported:{t:'🇬🇧 DISCOURS INDIRECT',lec:'He says : "I am happy" -> He says that he IS happy.<br>He said : "I am happy" -> He said that he WAS happy.',ex:'He said that he was tired.',q:'Transforme : He said "I love school".',rep:['he said that he loved school','loved']},
+perfect:{t:'🇬🇧 PRESENT PERFECT',lec:'HAVE / HAS + Participe passé.<br>I have lived here since 2020. / I have already finished.',ex:'I have seen this film.',q:'Complète : She ___ (finish) her homework.',rep:['has finished']},
+accord:{t:'🇫🇷 ACCORD DU PARTICIPE PASSÉ',lec:'Avec ÊTRE : accord avec le sujet. Elle EST allée.<br>Avec AVOIR : accord avec COD avant. Les livres que j\'ai lus.',ex:'Les filles sont allées.',q:'Accorde : Elles sont (aller) à l\'école.',rep:['allées']}
+};
+function loadGram(){let k=document.getElementById('gramChoix').value;let g=GRAM[k];document.getElementById('gramContent').innerHTML='<h3>'+g.t+'</h3><p><b>LEÇON :</b><br>'+g.lec+'</p><p><b>EXEMPLE :</b> '+g.ex+'</p>';document.getElementById('gramQuiz').innerHTML='<p><b>'+g.q+'</b></p><input id="repGram" placeholder="Ta réponse..."><button class="btn" onclick="checkGram(\''+k+'\')">Vérifier</button>';document.getElementById('gramResult').innerText=''}
+function checkGram(k){let v=document.getElementById('repGram').value.toLowerCase().trim();if(GRAM[k].rep.some(r=>v.includes(r)))document.getElementById('gramResult').innerText='✅ Bravo !';else document.getElementById('gramResult').innerText='❌ Pas tout à fait. Réponse : '+GRAM[k].rep[0]}
