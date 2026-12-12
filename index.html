@@ -205,6 +205,56 @@ const ECRIVAINS=[
 function showEcrivain(n){let e=ECRIVAINS.find(x=>x.n===n);if(e)document.getElementById('detailEcrivain').innerHTML='<h3>✍️ '+e.n+'</h3><p>'+e.pays+' | '+e.dates+'<br>Livre : '+e.livre+'<br>Citation : '+e.cit+'</p>'}
 function filtrerEcrivains(){let q=document.getElementById('searchEcrivain').value.toLowerCase();let cat=document.getElementById('catEcrivain').value;let mk=(c)=>ECRIVAINS.filter(e=>(cat==='tous'||e.cat===cat)&&e.cat===c&&e.n.toLowerCase().includes(q)).map(e=>'<button class="btn" onclick="showEcrivain(\''+e.n+'\')">'+e.n+'</button>').join(' ');document.getElementById('listFR').innerHTML='<h3>🇫🇷 Français</h3>'+mk('fr');document.getElementById('listEN').innerHTML='<h3>🇬🇧 Anglais</h3>'+mk('en');document.getElementById('listAF').innerHTML='<h3>🌍 Africains</h3>'+mk('af');document.getElementById('listTG').innerHTML='<h3>🇹🇬 Togolais</h3>'+mk('tg');}
 loadVocab();loadGram();loadRedac();loadPhrases();filtrerLivres();filtrerEcrivains();showEcrivain('Senghor');
+</script><!-- PARTIE 6 - TÉLÉCHARGEMENT -->
+<div class="card">
+<h2>📥 Télécharger les cours</h2>
+<p>Tu peux télécharger tout le cours en PDF ou en texte, pour réviser sans internet.</p>
+<button class="btn" onclick="telechargerCours('vocab')">📥 Télécharger Vocabulaire Lycée</button>
+<button class="btn" onclick="telechargerCours('gram')">📥 Télécharger Grammaire Lycée</button>
+<button class="btn" onclick="telechargerCours('redac')">📥 Télécharger Dissertation Lycée</button>
+<button class="btn" onclick="telechargerCours('livres')">📥 Télécharger Bibliothèque</button>
+<button class="btn" onclick="telechargerCours('ecrivains')">📥 Télécharger Écrivains</button>
+<br><br>
+<button class="btn" onclick="window.print()">🖨️ Télécharger TOUT en PDF (Imprimer → Enregistrer en PDF)</button>
+<button class="btn" onclick="telechargerRedaction()">📥 Télécharger MA Rédaction</button>
+</div>
+
+<script>
+function telechargerFichier(nom, texte){
+  let blob = new Blob([texte], {type:'text/plain'});
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nom + '.txt';
+  a.click();
+}
+function telechargerCours(type){
+  if(type==='vocab'){
+    let txt = "VOCABULAIRE LYCEE\n\nDISSERTATION:\nThèse = Thesis\nAntithèse = Antithesis\nArgument = Argument\nConvaincre = To convince\nNéanmoins = Nevertheless\nEn outre = Moreover\n\nLITTERAIRE:\nMétaphore = Metaphor\nNarrateur = Narrator\nIntrigue = Plot\n\nPHILO:\nLiberté = Freedom\nVérité = Truth\nJustice = Justice\n\nSCIENCE:\nEnvironnement = Environment\nChangement climatique = Climate change\n\nSOCIETE:\nDémocratie = Democracy\nCitoyen = Citizen\nÉgalité = Equality\n";
+    telechargerFichier('Vocabulaire-Lycee', txt);
+  }
+  if(type==='gram'){
+    let txt = "GRAMMAIRE LYCEE\n\n1. SUBJONCTIF: Il faut que tu viennes. Que je sois, Que tu viennes.\n2. CONDITIONNEL: Si j'avais de l'argent, j'achèterais une maison.\n3. VOIX PASSIVE: The book WAS WRITTEN by Senghor.\n4. DISCOURS INDIRECT: He said that he was tired.\n5. PRESENT PERFECT: I have finished.\n6. ACCORD PARTICIPE PASSE: Elles sont allées.\n";
+    telechargerFichier('Grammaire-Lycee', txt);
+  }
+  if(type==='redac'){
+    let txt = "DISSERTATION LYCEE - METHODE\n\nINTRO: Accroche + Problématique + Plan.\nExemple: De nos jours, la liberté fait débat. La liberté est-elle sans limites ?\n\nDEVELOPPEMENT:\nI. Thèse + Argument + Exemple\nII. Antithèse + Argument + Exemple\nIII. Synthèse\n\nCONCLUSION: Réponse + Ouverture.\n\nEN ANGLAIS - ESSAY:\nINTRO: Nowadays... Is... ?\nBODY: Firstly... Secondly... However...\nCONCLUSION: In conclusion, I think...\n";
+    telechargerFichier('Dissertation-Lycee', txt);
+  }
+  if(type==='livres'){
+    let txt = "BIBLIOTHEQUE LYCEE\n\n- Femme noire - Senghor\n- Cahier d'un retour au pays natal - Césaire\n- Les Misérables - Victor Hugo\n- Le Petit Prince - Saint-Exupéry\n- L'Etranger - Camus\n- L'Avare - Molière\n- Le Cid - Corneille\n- Phèdre - Racine\n- Romeo and Juliet - Shakespeare\n- 1984 - Orwell\n- Things Fall Apart - Achebe\n- Une si longue lettre - Mariama Bâ\n- L'Enfant noir - Camara Laye\n";
+    telechargerFichier('Bibliotheque-Lycee', txt);
+  }
+  if(type==='ecrivains'){
+    let txt = "ECRIVAINS LYCEE\n\nFRANCAIS: Victor Hugo, Molière, Voltaire, Camus, Baudelaire\nANGLAIS: Shakespeare, Orwell, Jane Austen\nAFRICAINS: Senghor, Césaire, Achebe, Mariama Bâ, Kourouma\nTOGOLAIS: Kossi Efoui, Sami Tchak\n";
+    telechargerFichier('Ecrivains-Lycee', txt);
+  }
+  alert('✅ Téléchargé ! Regarde dans tes fichiers Téléchargements.');
+}
+function telechargerRedaction(){
+  let t = document.getElementById('brouillon').value;
+  if(!t){ alert('Écris d\'abord ta rédaction !'); return; }
+  telechargerFichier('Ma-Redaction', 'MA REDACTION\n\n' + t);
+}
 </script>
 </body>
   </html>
