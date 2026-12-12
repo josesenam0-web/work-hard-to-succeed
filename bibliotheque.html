@@ -28,32 +28,106 @@ a{color:#fff}.livre{background:#f8f9ff;padding:12px;border-radius:10px;margin:6p
 
 <script>
 const LIVRES=[
-{t:'Femme noire',a:'Senghor',cat:'af',type:'poesie',res:'Célèbre la femme africaine. Négritude.'},
-{t:'Cahier d\'un retour au pays natal',a:'Césaire',cat:'af',type:'poesie',res:'Fondateur de la Négritude.'},
-{t:'Les Misérables',a:'Victor Hugo',cat:'fr',type:'roman',res:'Jean Valjean. On peut changer.'},
-{t:'Le Petit Prince',a:'Saint-Exupéry',cat:'fr',type:'roman',res:'L\'essentiel est invisible pour les yeux.'},
-{t:'L\'Étranger',a:'Camus',cat:'fr',type:'roman',res:'Meursault. L\'absurde.'},
-{t:'L\'Avare',a:'Molière',cat:'fr',type:'theatre',res:'Harpagon et l\'argent.'},
-{t:'Le Cid',a:'Corneille',cat:'fr',type:'theatre',res:'Honneur et amour.'},
-{t:'Phèdre',a:'Racine',cat:'fr',type:'theatre',res:'Tragédie. Amour interdit.'},
-{t:'Les Fleurs du Mal',a:'Baudelaire',cat:'fr',type:'poesie',res:'Le beau et le mal.'},
-{t:'Candide',a:'Voltaire',cat:'fr',type:'roman',res:'Il faut cultiver notre jardin.'},
-{t:'Germinal',a:'Zola',cat:'fr',type:'roman',res:'Grève des mineurs.'},
-{t:'Madame Bovary',a:'Flaubert',cat:'fr',type:'roman',res:'Rêve et réalité.'},
-{t:'Romeo and Juliet',a:'Shakespeare',cat:'en',type:'theatre',res:'Amour et haine.'},
-{t:'Hamlet',a:'Shakespeare',cat:'en',type:'theatre',res:'To be or not to be.'},
-{t:'1984',a:'Orwell',cat:'en',type:'roman',res:'Big Brother. Liberté.'},
-{t:'Pride and Prejudice',a:'Jane Austen',cat:'en',type:'roman',res:'Ne pas juger trop vite.'},
-{t:'Things Fall Apart',a:'Achebe',cat:'af',type:'roman',res:'Nigeria et colonisation.'},
-{t:'Une si longue lettre',a:'Mariama Bâ',cat:'af',type:'roman',res:'Condition de la femme.'},
-{t:'L\'Enfant noir',a:'Camara Laye',cat:'af',type:'roman',res:'Enfance en Guinée.'},
-{t:'Les Soleils des indépendances',a:'Kourouma',cat:'af',type:'roman',res:'Indépendances décevantes.'},
-{t:'L\'Aventure ambiguë',a:'Cheikh Hamidou Kane',cat:'af',type:'roman',res:'Deux cultures.'},
-{t:'Les Bouts de bois de Dieu',a:'Sembène Ousmane',cat:'af',type:'roman',res:'Grève Dakar-Niger.'},
-{t:'Contes du Togo',a:'Contes Togolais',cat:'tg',type:'roman',res:'Sagesse africaine. Anansi.'},
-{t:'Le Pagne de la misère',a:'Togo',cat:'tg',type:'roman',res:'Vie difficile au Togo.'}
+{t:'Femme noire',a:'Senghor',cat:'af',type:'poesie',res:'Célèbre la femme africaine. Négritude.',
+lire:`FEMME NOIRE - Senghor
+
+Femme nue, femme noire
+Vêtue de ta couleur qui est vie,
+De ta forme qui est beauté,
+J'ai grandi à ton ombre ; la douceur de tes mains bandait mes yeux.
+
+LEÇON :
+Senghor dit que la femme noire est belle.
+Il ne faut pas avoir honte d'être noir.
+La Négritude = être fier d'être noir.
+
+QUESTIONS :
+1. De qui parle Senghor ? Réponse : De la femme noire.
+2. C'est quoi la Négritude ? Réponse : Être fier d'être noir.`},
+{t:'Les Misérables',a:'Victor Hugo',cat:'fr',type:'roman',res:'Jean Valjean. On peut changer.',
+lire:`LES MISÉRABLES - Victor Hugo
+
+Jean Valjean a volé un pain parce qu'il avait faim.
+Il va en prison pendant 19 ans.
+Quand il sort, un évêque lui donne à manger et lui pardonne.
+Alors Jean Valjean décide de devenir bon.
+
+LEÇON :
+On peut changer, même si on a fait du mal.
+Le pardon rend meilleur.
+
+QUESTIONS :
+1. Pourquoi Jean Valjean vole un pain ? Réponse : Parce qu'il a faim.
+2. Qui lui pardonne ? Réponse : L'évêque.`},
+{t:'Le Petit Prince',a:'Saint-Exupéry',cat:'fr',type:'roman',res:'L\'essentiel est invisible pour les yeux.',
+lire:`LE PETIT PRINCE - Saint-Exupéry
+
+Un petit prince vit sur une petite planète.
+Il voyage et rencontre un renard.
+Le renard lui dit : "On ne voit bien qu'avec le cœur.
+L'essentiel est invisible pour les yeux."
+
+LEÇON :
+Ce qui est important, on ne le voit pas avec les yeux,
+mais avec le cœur : l'amitié, l'amour.
+
+QUESTIONS :
+1. Qui dit cette phrase ? Réponse : Le renard.
+2. C'est quoi l'essentiel ? Réponse : L'amitié, l'amour.`},
+{t:'L\'Étranger',a:'Camus',cat:'fr',type:'roman',res:'Meursault. L\'absurde.',
+lire:`L'ÉTRANGER - Camus
+
+Meursault apprend que sa mère est morte.
+Il ne pleure pas.
+Plus tard, il tue un homme sur la plage.
+On le juge et on le condamne.
+
+LEÇON :
+Camus parle de l'absurde : la vie n'a pas toujours de sens.
+Il faut réfléchir à sa vie.`},
+{t:'Une si longue lettre',a:'Mariama Bâ',cat:'af',type:'roman',res:'Condition de la femme.',
+lire:`UNE SI LONGUE LETTRE - Mariama Bâ
+
+Ramatoulaye a perdu son mari Modou.
+Modou l'avait abandonnée pour une autre femme.
+Ramatoulaye écrit une longue lettre à son amie Aïssatou
+pour raconter sa souffrance.
+
+LEÇON :
+La femme doit être respectée.
+La polygamie fait souffrir.
+
+QUESTIONS :
+1. Qui écrit la lettre ? Réponse : Ramatoulaye.
+2. À qui ? Réponse : À son amie Aïssatou.`},
+{t:'Things Fall Apart',a:'Achebe',cat:'af',type:'roman',res:'Nigeria et colonisation.',
+lire:`THINGS FALL APART - Achebe
+
+Okonkwo est un homme fort au Nigeria.
+Les Blancs arrivent avec une nouvelle religion et une nouvelle loi.
+La culture d'Okonkwo s'effondre.
+Tout change.
+
+LEÇON :
+La colonisation a détruit la culture africaine.
+Il faut connaître son histoire.`},
+{t:'Contes du Togo',a:'Contes Togolais',cat:'tg',type:'roman',res:'Sagesse africaine. Anansi.',
+lire:`CONTES DU TOGO
+
+Le Lièvre et la Tortue :
+Le lièvre se moque de la tortue qui marche lentement.
+Ils font une course.
+La tortue gagne parce qu'elle ne s'arrête pas.
+
+LEÇON :
+Il ne faut pas se moquer.
+Lentement mais sûrement, on gagne.`}
 ];
-function filtrerLivres(){let q=document.getElementById('searchLivre').value.toLowerCase();let cat=document.getElementById('catLivre').value;let list=LIVRES.filter(l=>(cat==='tous'||l.cat===cat||l.type===cat)&&(l.t.toLowerCase().includes(q)||l.a.toLowerCase().includes(q)));document.getElementById('nbLivres').innerText=list.length+' livres trouvés';document.getElementById('listeLivres').innerHTML=list.map(l=>'<div class="livre"><b>📖 '+l.t+'</b><br>✍️ '+l.a+' | '+l.type+'<br>'+l.res+'</div>').join('')}
+function filtrerLivres(){let q=document.getElementById('searchLivre').value.toLowerCase();let cat=document.getElementById('catLivre').value;let list=LIVRES.filter(l=>(cat==='tous'||l.cat===cat||l.type===cat)&&(l.t.toLowerCase().includes(q)||l.a.toLowerCase().includes(q)));document.getElementById('nbLivres').innerText=list.length+' livres trouvés';document.getElementById('listeLivres').innerHTML=list.map((l,i)=>'<div class="livre"><b>📖 '+l.t+'</b><br>✍️ '+l.a+' | '+l.type+'<br>'+l.res+'<br><button class="btn" onclick="lireLivre('+LIVRES.indexOf(l)+')">📖 LIRE CE LIVRE</button></div>').join('')}
+function lireLivre(i){let l=LIVRES[i];document.getElementById('listeLivres').innerHTML='<div class="livre"><h2>📖 '+l.t+'</h2><p>✍️ '+l.a+'</p><pre style="white-space:pre-wrap;font-family:Arial;line-height:1.6">'+l.lire+'</pre><button class="btn" onclick="filtrerLivres()">← Retour à la liste</button><button class="btn" onclick="telechargerLivre('+i+')">📥 Télécharger ce livre</button></div>'}
+function telechargerLivre(i){let l=LIVRES[i];let b=new Blob([l.t+' - '+l.a+'\n\n'+l.lire],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=l.t+'.txt';a.click();}
 function telechargerLivres(){let t='BIBLIOTHEQUE LYCEE\n\n'+LIVRES.map(l=>l.t+' - '+l.a+' : '+l.res).join('\n');let b=new Blob([t],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Bibliotheque-Lycee.txt';a.click();}
 filtrerLivres();
-</script></body></html>
+ </script>
+</body>
+</html>
