@@ -59,3 +59,34 @@ input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd
 <div id="gramQuiz"></div>
 <p id="gramResult"></p>
 </div>
+<div id="redac" class="card hidden">
+<h2>📝 Rédaction / Dissertation LYCÉE</h2>
+<select id="redacChoix" onchange="loadRedac()">
+<option value="dissertFR">🇫🇷 Dissertation - Méthode Lycée</option>
+<option value="commentaire">🇫🇷 Commentaire Composé - Lycée</option>
+<option value="dissertEN">🇬🇧 Essay - Lycée (Anglais)</option>
+<option value="lettre">✉️ Lettre Argumentative</option>
+</select>
+<div id="redacContent"></div>
+<h3>✍️ Ton brouillon</h3>
+<textarea id="brouillon" rows="6" placeholder="Écris ton introduction : De nos jours, ..."></textarea>
+<button class="btn" onclick="corrigerRedac()">✅ Vérifier ma structure</button>
+<div id="correctionRedac"></div>
+<h3>📚 Sujets Lycée :</h3>
+<p>🇫🇷 FR : "La liberté est-elle sans limites ?" / "Le travail libère-t-il l'homme ?"<br>
+🇬🇧 EN : "Is freedom without limits ?" / "Does work free man ?"</p>
+</div>
+
+<div id="trad" class="card hidden">
+<h2>🔄 Traduction LYCÉE - FR ↔ EN</h2>
+<p>Vocabulaire de dissertation, pas de collège.</p>
+<select id="sensTrad">
+<option value="fr-en">🇫🇷 Français → 🇬🇧 Anglais</option>
+<option value="en-fr">🇬🇧 Anglais → 🇫🇷 Français</option>
+</select>
+<input id="motTrad" placeholder="Ex: Thèse / Néanmoins / En outre / To argue">
+<button class="btn" onclick="traduire()">🔄 Traduire</button>
+<div id="resTrad"></div>
+<h3>⚡ Phrases de Dissertation :</h3>
+<div id="phrasesRapides"></div>
+  </div>
